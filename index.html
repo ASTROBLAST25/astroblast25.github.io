@@ -20,15 +20,19 @@
 
       <section>
         <h2>Scarica l'app</h2>
-        <p>Versione 1.1, per telefoni Android da Android 7.0 in su.</p>
+        <p><span id="versione">Versione 1.3</span>, per telefoni Android da Android 7.0 in su.</p>
         <p>
-          <a class="button" href="https://github.com/ASTROBLAST25/pitstop-app/releases/download/v1.1/PitStop-v1.1.apk"
+          <a
+            id="scarica"
+            class="button"
+            href="https://github.com/ASTROBLAST25/pitstop-app/releases/download/v1.3/PitStop-v1.3.apk"
             >Scarica PitStop (APK)</a
           >
         </p>
         <p class="muted">
           Apri il file scaricato dal telefono: Android ti chiederà di consentire l'installazione da questa fonte, è
-          normale per le app che non arrivano dal Play Store. Se hai già PitStop, si aggiorna e i dati restano.
+          normale per le app che non arrivano dal Play Store. Se hai già PitStop, si aggiorna e i dati restano. Dalla
+          versione 1.3 è PitStop stessa ad avvisarti quando c'è una versione nuova.
           <a href="https://github.com/ASTROBLAST25/pitstop-app/releases">Tutte le versioni</a> ·
           <a href="https://github.com/ASTROBLAST25/pitstop-app">Codice sorgente</a>
         </p>
@@ -77,5 +81,20 @@
         <a href="privacy.html">Norme sulla privacy / Privacy policy</a>
       </footer>
     </main>
+    <script>
+      // Il pulsante porta sempre all'ultima versione pubblicata su GitHub. Se GitHub non risponde,
+      // resta il link scritto sopra.
+      fetch('https://api.github.com/repos/ASTROBLAST25/pitstop-app/releases/latest')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((release) => {
+          if (!release || !Array.isArray(release.assets)) return;
+          const apk = release.assets.find((a) => /\.apk$/i.test(a.name || ''));
+          const match = /^v?(\d+(?:\.\d+)*)$/.exec(release.tag_name || '');
+          if (!apk || !match || !/^https:\/\/github\.com\//.test(apk.browser_download_url || '')) return;
+          document.getElementById('scarica').href = apk.browser_download_url;
+          document.getElementById('versione').textContent = 'Versione ' + match[1];
+        })
+        .catch(() => {});
+    </script>
   </body>
 </html>
