@@ -20,12 +20,12 @@
 
       <section>
         <h2>Scarica l'app</h2>
-        <p><span id="versione">Versione 1.3</span>, per telefoni Android da Android 7.0 in su.</p>
+        <p><span id="versione">Ultima versione</span>, per telefoni Android da Android 7.0 in su.</p>
         <p>
           <a
             id="scarica"
             class="button"
-            href="https://github.com/ASTROBLAST25/pitstop-app/releases/download/v1.3/PitStop-v1.3.apk"
+            href="https://github.com/ASTROBLAST25/pitstop-app/releases/latest"
             >Scarica PitStop (APK)</a
           >
         </p>
@@ -82,8 +82,9 @@
       </footer>
     </main>
     <script>
-      // Il pulsante porta sempre all'ultima versione pubblicata su GitHub. Se GitHub non risponde,
-      // resta il link scritto sopra.
+      // Il pulsante porta sempre all'ultima versione pubblicata su GitHub. Nella pagina non c'è un numero
+      // fisso (si vedrebbe per un attimo quello vecchio): finché GitHub non risponde resta «Ultima versione»
+      // e il link alla pagina dell'ultima Release, che vale anche se GitHub non risponde.
       fetch('https://api.github.com/repos/ASTROBLAST25/pitstop-app/releases/latest')
         .then((r) => (r.ok ? r.json() : null))
         .then((release) => {
