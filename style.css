@@ -121,3 +121,40 @@ footer {
   color: var(--muted);
   font-size: 15px;
 }
+
+/* Schermate dell'app: in fila, scorrono di lato sul telefono */
+.gallery {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  margin-top: 12px;
+}
+
+.gallery figure {
+  flex: 0 0 168px;
+  margin: 0;
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.gallery figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 560px) {
+  .gallery figure {
+    flex-basis: 62%;
+  }
+}
