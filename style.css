@@ -7,6 +7,7 @@
   --line: #dfe5ee;
   --brand: #1f5faf;
   --brand-text: #1f5faf;
+  --hero: #1f5faf;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,6 +18,7 @@
     --muted: #a3afbf;
     --line: #2a3442;
     --brand-text: #8db8f2;
+    --hero: #1a4f92;
   }
 }
 
@@ -154,39 +156,210 @@ footer {
   font-size: 15px;
 }
 
-/* Schermate dell'app: in fila, scorrono di lato sul telefono */
-.gallery {
+/* Pagina principale */
+.home {
+  max-width: none;
+  padding: 0;
+}
+
+.hero {
+  background: var(--hero);
+  color: #ffffff;
+}
+
+.hero-inner {
+  display: grid;
+  gap: 36px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 20px 0;
+}
+
+.brand {
   display: flex;
+  align-items: center;
   gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 8px;
-  margin-top: 12px;
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 700;
 }
 
-.gallery figure {
-  flex: 0 0 168px;
-  margin: 0;
-  scroll-snap-align: start;
-  text-align: center;
+.brand img {
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 11px;
 }
 
-.gallery img {
+.hero h1 {
+  font-size: clamp(32px, 6vw, 50px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 34em;
+  margin: 16px 0 24px;
+  font-size: 18px;
+}
+
+.hero .button {
+  padding: 13px 24px;
+  background: #ffffff;
+  color: #1f5faf;
+  font-size: 18px;
+}
+
+.hero .button:hover {
+  background: #e6eefa;
+}
+
+.hero .button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.facts {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+
+/* La schermata esce dal fondo della fascia blu */
+.phone {
+  width: min(300px, 82%);
+  max-height: 430px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 9px solid #10151d;
+  border-bottom: 0;
+  border-radius: 38px 38px 0 0;
+  background: #ffffff;
+}
+
+.phone img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 48px;
+}
+
+.home section {
+  margin: 0;
+  padding: 48px 0 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.home h2 {
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.home section p,
+.steps {
+  max-width: 40em;
+}
+
+.features article {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 48px;
+}
+
+.features article p {
+  margin: 0;
+}
+
+.features img {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: cover;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 18px;
 }
 
-.gallery figcaption {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 14px;
+.extras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 0 40px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-@media (max-width: 560px) {
-  .gallery figure {
-    flex-basis: 62%;
+.extras li {
+  margin: 0;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.steps {
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.steps li {
+  position: relative;
+  min-height: 36px;
+  margin: 0 0 18px;
+  padding: 4px 0 0 52px;
+  counter-increment: passo;
+}
+
+.steps li::before {
+  content: counter(passo);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 36px;
+  text-align: center;
+}
+
+.home footer {
+  margin-top: 40px;
+}
+
+@media (min-width: 760px) {
+  .hero-inner {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 56px;
+    align-items: center;
+    padding-top: 40px;
+  }
+
+  .hero-text {
+    padding-bottom: 40px;
+  }
+
+  .phone {
+    max-height: 480px;
+    align-self: end;
+  }
+
+  .features article {
+    grid-template-columns: 360px 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .home section {
+    padding-top: 64px;
   }
 }

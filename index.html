@@ -22,18 +22,18 @@
       content="Promemoria per tagliando, bollo, assicurazione e revisione. Gratis, senza pubblicità, i dati restano sul telefono."
     />
     <meta property="og:url" content="https://astroblast25.github.io/" />
-    <meta property="og:image" content="https://astroblast25.github.io/icon.png" />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="Icona di PitStop" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://astroblast25.github.io/anteprima.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PitStop: la manutenzione dell'auto, senza dimenticare niente. Accanto, la schermata Home dell'app" />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- Scheda dell'app per i motori di ricerca -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "PitStop",
-        "description": "App Android per la manutenzione dell'auto: interventi, piani di manutenzione, scadenze di tagliando, bollo, assicurazione e revisione con promemoria, rifornimenti e costi.",
+        "description": "App Android per la manutenzione dell'auto: interventi, scadenze di tagliando, bollo, assicurazione e revisione con promemoria, rifornimenti e costi.",
         "operatingSystem": "Android 7.0 o successivo",
         "applicationCategory": "UtilitiesApplication",
         "inLanguage": "it",
@@ -54,112 +54,141 @@
         "url": "https://astroblast25.github.io/"
       }
     </script>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
-    <main>
-      <header>
-        <img src="icon.png" alt="Icona di PitStop" />
-        <div>
-          <h1>PitStop</h1>
-          <p>La manutenzione dell'auto, senza dimenticare niente.</p>
-        </div>
-      </header>
-
-      <section>
-        <h2>Scarica l'app</h2>
-        <p><span id="versione">Ultima versione</span>, per telefoni Android da Android 7.0 in su.</p>
-        <p>
-          <a
-            id="scarica"
-            class="button"
-            href="https://github.com/ASTROBLAST25/pitstop-app/releases/latest"
-            >Scarica PitStop (APK)</a
-          >
-        </p>
-        <p class="muted">
-          Apri il file scaricato dal telefono: Android ti chiederà di consentire l'installazione da questa fonte, è
-          normale per le app che non arrivano dal Play Store. Se hai già PitStop, si aggiorna e i dati restano. Dalla
-          versione 1.3 è PitStop stessa ad avvisarti quando c'è una versione nuova.
-          <a href="https://github.com/ASTROBLAST25/pitstop-app/releases">Tutte le versioni</a> ·
-          <a href="https://github.com/ASTROBLAST25/pitstop-app">Codice sorgente</a>
-        </p>
-      </section>
-
-      <section>
-        <h2>Cos'è</h2>
-        <p>
-          PitStop è un'app Android gratuita, senza pubblicità, per tenere sotto controllo la manutenzione dei propri
-          veicoli. È un progetto personale: non è sul Play Store e si installa da un file APK.
-        </p>
-        <ul>
-          <li>Interventi fatti (tagliandi, gomme, riparazioni), con foto e costi.</li>
-          <li>Piani di manutenzione a km o a tempo, con la prossima scadenza calcolata.</li>
-          <li>Scadenze come bollo, assicurazione e revisione, con promemoria sul telefono.</li>
-          <li>Rifornimenti e consumi, riepilogo dei costi per anno.</li>
-          <li>Backup su file o, se lo vuoi, sul tuo Google Drive. Esportazione in CSV.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Come si presenta</h2>
-        <p class="muted">Schermate di esempio con un'auto e dati inventati.</p>
-        <div class="gallery">
-          <figure>
-            <img src="screenshot/home.png" width="696" height="1445" loading="lazy"
+    <main class="home">
+      <div class="hero">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <p class="brand"><img src="icon.png" width="44" height="44" alt="" />PitStop</p>
+            <h1>La manutenzione dell'auto, senza dimenticare niente.</h1>
+            <p class="lead">
+              Tagliando, bollo, assicurazione e revisione: PitStop ti avvisa prima, e tiene il conto di interventi,
+              rifornimenti e spese.
+            </p>
+            <a
+              id="scarica"
+              class="button"
+              href="https://github.com/ASTROBLAST25/pitstop-app/releases/latest"
+              >Scarica PitStop (APK)</a
+            >
+            <p class="facts"><span id="versione">Ultima versione</span> per Android, gratis e senza pubblicità</p>
+          </div>
+          <div class="phone">
+            <img src="screenshot/home.png" width="696" height="1445"
               alt="Home di PitStop: chilometri dell'auto, pulsanti per aggiornare i km, aggiungere un intervento o un rifornimento, prossime scadenze" />
-            <figcaption>Home</figcaption>
-          </figure>
-          <figure>
-            <img src="screenshot/scadenze.png" width="696" height="1445" loading="lazy"
-              alt="Scadenze: assicurazione in arrivo, bollo, revisione, tagliando e cinghia di distribuzione con data e chilometri" />
-            <figcaption>Scadenze</figcaption>
-          </figure>
-          <figure>
-            <img src="screenshot/interventi.png" width="696" height="1445" loading="lazy"
-              alt="Interventi divisi per anno: gomme, tagliando, pastiglie dei freni, batteria, con data, km e costo" />
-            <figcaption>Interventi</figcaption>
-          </figure>
-          <figure>
-            <img src="screenshot/rifornimenti.png" width="696" height="1445" loading="lazy"
-              alt="Rifornimenti: consumo medio in km/l e l/100 km, spesa dell'anno, elenco dei pieni con prezzo al litro" />
-            <figcaption>Rifornimenti e consumi</figcaption>
-          </figure>
-          <figure>
-            <img src="screenshot/costi.png" width="696" height="1445" loading="lazy"
-              alt="Costi dell'anno per gruppo: carburante, assicurazione e gomme, con il confronto con l'anno prima" />
-            <figcaption>Costi</figcaption>
-          </figure>
+          </div>
         </div>
-      </section>
+      </div>
 
-      <section>
-        <h2>I tuoi dati</h2>
-        <p>
-          Tutto quello che inserisci resta <strong>sul tuo telefono</strong>. PitStop non ha un server, non chiede di
-          creare un account e non usa statistiche, pubblicità o tracciamento.
-        </p>
-        <p>
-          Il backup su Google Drive è facoltativo. Se lo attivi, PitStop chiede solo l'accesso
-          <code>drive.file</code>: vede soltanto i file che crea lei (nella cartella "PitStop Backup" del tuo Drive), non
-          il resto del tuo Drive. Puoi scollegare Drive in qualsiasi momento dalle impostazioni dell'app.
-        </p>
-        <p><a class="button" href="privacy.html">Leggi le norme sulla privacy</a></p>
-      </section>
+      <div class="page">
+        <section class="features" aria-label="Cosa fa">
+          <article>
+            <img src="screenshot/scadenze.png" width="696" height="1445" loading="lazy" style="aspect-ratio: 696 / 771; object-position: 0 17.8%"
+              alt="Scadenze: assicurazione in arrivo, poi bollo, revisione e tagliando con data e chilometri" />
+            <div>
+              <h2>Le scadenze te le ricorda lei</h2>
+              <p>
+                Bollo, assicurazione, revisione, tagliando e gli altri lavori: a data o a chilometri. Quando si avvicinano
+                arriva un avviso sul telefono.
+              </p>
+            </div>
+          </article>
+          <article>
+            <img src="screenshot/interventi.png" width="696" height="1445" loading="lazy" style="aspect-ratio: 696 / 771; object-position: 0 45.1%"
+              alt="Interventi del 2026: gomme, tagliando e pastiglie dei freni, con data, chilometri, officina e costo" />
+            <div>
+              <h2>Tutto quello che hai fatto all'auto</h2>
+              <p>
+                Ogni intervento con data, chilometri, officina e costo. Puoi allegare le foto e la fattura in PDF, e
+                ritrovare tutto con la ricerca.
+              </p>
+            </div>
+          </article>
+          <article>
+            <img src="screenshot/rifornimenti.png" width="696" height="1445" loading="lazy" style="aspect-ratio: 696 / 771; object-position: 0 16.6%"
+              alt="Rifornimenti: consumo medio in km al litro, spesa degli ultimi 12 mesi e prezzo al litro" />
+            <div>
+              <h2>Quanto consuma davvero</h2>
+              <p>
+                Segni i rifornimenti e PitStop calcola il consumo. Vedi anche come cambia il prezzo al litro e quali
+                distributori ti costano meno.
+              </p>
+            </div>
+          </article>
+          <article>
+            <img src="screenshot/costi.png" width="696" height="1445" loading="lazy" style="aspect-ratio: 696 / 797; object-position: 0 61.4%"
+              alt="Costi del 2026: totale, confronto con il 2025 e spesa per carburante e assicurazione" />
+            <div>
+              <h2>Quanto ti costa ogni anno</h2>
+              <p>Il totale dell'anno, diviso per gruppi come carburante, assicurazione e gomme, e il confronto con l'anno prima.</p>
+            </div>
+          </article>
+          <p class="muted">L'auto e i dati delle schermate sono inventati.</p>
+        </section>
 
-      <section lang="en">
-        <h2>In English</h2>
-        <p>
-          PitStop is a free, ad-free personal Android app for tracking car maintenance: services, maintenance plans,
-          deadlines with reminders, fuel and costs. All data stays on the phone. Backing up to Google Drive is optional
-          and uses only the <code>drive.file</code> scope, so the app can see only the files it creates in the user's own
-          Drive. See the <a href="privacy.html#english">privacy policy</a>.
-        </p>
-      </section>
+        <section>
+          <h2>E anche</h2>
+          <ul class="extras">
+            <li><strong>Più auto</strong>, ognuna con il suo storico</li>
+            <li><strong>Widget</strong> con le prossime scadenze</li>
+            <li><strong>Storico dei km</strong> con il grafico e i km di ogni anno</li>
+            <li><strong>Il tuo anno con l'auto</strong>, un riepilogo da condividere</li>
+            <li><strong>Report PDF</strong> e tabelle per Excel</li>
+            <li><strong>Blocco</strong> con impronta o PIN</li>
+            <li><strong>Backup</strong> su file o sul tuo Google Drive</li>
+            <li><strong>Tema chiaro e scuro</strong></li>
+          </ul>
+        </section>
 
-      <footer>
-        <a href="privacy.html">Norme sulla privacy / Privacy policy</a>
-      </footer>
+        <section id="installa">
+          <h2>Come si installa</h2>
+          <p>PitStop è un progetto personale e non è sul Play Store: si scarica da qui, sul telefono.</p>
+          <ol class="steps">
+            <li><strong>Scarica.</strong> Dal telefono, tocca «Scarica PitStop» in cima a questa pagina.</li>
+            <li>
+              <strong>Apri il file.</strong> Android ti chiede di consentire l'installazione da questa fonte: è normale per
+              le app che non arrivano dal Play Store.
+            </li>
+            <li><strong>Conferma.</strong> Se hai già PitStop, si aggiorna e i tuoi dati restano.</li>
+          </ol>
+          <p>Da lì in poi è PitStop ad avvisarti quando c'è una versione nuova.</p>
+          <p class="muted">
+            Serve un telefono a 64 bit con Android 7.0 o successivo.
+            <a href="https://github.com/ASTROBLAST25/pitstop-app/releases">Tutte le versioni</a> ·
+            <a href="https://github.com/ASTROBLAST25/pitstop-app">Codice sorgente</a>
+          </p>
+        </section>
+
+        <section>
+          <h2>I tuoi dati restano tuoi</h2>
+          <p>
+            Tutto quello che inserisci resta <strong>sul tuo telefono</strong>. PitStop non ha un server, non chiede di
+            creare un account e non usa statistiche, pubblicità o tracciamento.
+          </p>
+          <p>
+            Il backup su Google Drive è facoltativo. Se colleghi Drive, PitStop chiede solo l'accesso
+            <code>drive.file</code>: vede soltanto i file che crea lei (nella cartella "PitStop Backup" del tuo Drive), non
+            il resto del tuo Drive. Puoi scollegarlo in qualsiasi momento dalle impostazioni dell'app.
+          </p>
+          <p><a href="privacy.html">Leggi le norme sulla privacy</a></p>
+        </section>
+
+        <section lang="en">
+          <h2>In English</h2>
+          <p>
+            PitStop is a free, ad-free personal Android app for tracking car maintenance: services, deadlines with
+            reminders, fuel and costs. The app is in Italian only. All data stays on the phone. Backing up to Google Drive
+            is optional and uses only the <code>drive.file</code> scope, so the app can see only the files it creates in the
+            user's own Drive. See the <a href="privacy.html#english">privacy policy</a>.
+          </p>
+        </section>
+
+        <footer>
+          <a href="privacy.html">Norme sulla privacy / Privacy policy</a>
+        </footer>
+      </div>
     </main>
     <script>
       // Il pulsante porta sempre all'ultima versione pubblicata su GitHub. Nella pagina non c'è un numero
