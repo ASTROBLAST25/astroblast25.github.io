@@ -8,6 +8,10 @@
   --brand: #1f5faf;
   --brand-text: #1f5faf;
   --hero: #1f5faf;
+  --tint: #d9e6f8;
+  --shot: linear-gradient(160deg, #eaf2fd, #a9c8f0);
+  --phone: #ffffff;
+  --phone-altro: #1a1f27;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,6 +23,10 @@
     --line: #2a3442;
     --brand-text: #8db8f2;
     --hero: #1a4f92;
+    --tint: #1d3352;
+    --shot: linear-gradient(160deg, #2b4c7a, #142339);
+    --phone: #1a1f27;
+    --phone-altro: #ffffff;
   }
 }
 
@@ -163,6 +171,7 @@ footer {
 }
 
 .hero {
+  overflow: hidden;
   background: var(--hero);
   color: #ffffff;
 }
@@ -223,16 +232,55 @@ footer {
   font-size: 15px;
 }
 
-/* La schermata esce dal fondo della fascia blu */
 .phone {
-  width: min(300px, 82%);
-  max-height: 430px;
+  position: relative;
+  width: min(270px, 100%);
   margin: 0 auto;
+  /* In alto c'è la fotocamera; in basso le foto hanno già il loro spazio vuoto */
+  padding: 22px 0 4px;
   overflow: hidden;
-  border: 9px solid #10151d;
-  border-bottom: 0;
-  border-radius: 38px 38px 0 0;
-  background: #ffffff;
+  border: 8px solid #10151d;
+  border-radius: 34px;
+  background: var(--phone);
+}
+
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: #10151d;
+  box-shadow: 0 0 0 1px #3a4657;
+}
+
+/* In cima alla pagina due telefoni, uno col tema della pagina e uno con l'altro, escono dal fondo della fascia blu */
+.duo {
+  position: relative;
+  width: min(410px, 100%);
+  /* Più bassa dei telefoni a ogni larghezza, così escono sempre dal bordo */
+  aspect-ratio: 41 / 48;
+  margin: 0 auto;
+}
+
+.duo .phone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 63%;
+  margin: 0;
+  box-shadow: 0 18px 40px rgb(5 20 50 / 40%);
+}
+
+.duo .phone.dietro {
+  top: 56px;
+  right: 0;
+  left: auto;
+  width: 57%;
+  background: var(--phone-altro);
 }
 
 .phone img {
@@ -269,7 +317,7 @@ footer {
 
 .features article {
   display: grid;
-  gap: 18px;
+  gap: 24px;
   margin-bottom: 48px;
 }
 
@@ -277,29 +325,48 @@ footer {
   margin: 0;
 }
 
-.features img {
-  display: block;
-  width: 100%;
-  max-width: 400px;
-  height: auto;
-  object-fit: cover;
-  border: 1px solid var(--line);
-  border-radius: 18px;
+.shot {
+  padding: 32px 16px;
+  background: var(--shot);
+  border-radius: 28px;
+}
+
+.shot .phone {
+  box-shadow: 0 18px 40px rgb(16 40 80 / 22%);
 }
 
 .extras {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: 0 40px;
-  margin: 12px 0 0;
+  gap: 12px;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .extras li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin: 0;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.extras svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  background: var(--tint);
+  border-radius: 11px;
+  fill: none;
+  stroke: var(--brand-text);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .steps {
@@ -332,8 +399,46 @@ footer {
   text-align: center;
 }
 
-.home footer {
+.closing {
+  padding: 56px 20px 32px;
+  text-align: center;
+}
+
+.closing h2 {
+  margin-bottom: 20px;
+}
+
+.closing footer {
   margin-top: 40px;
+}
+
+.closing footer a {
+  color: #ffffff;
+}
+
+/* Foto e testi compaiono mentre si scorre. Dove il browser non lo sa fare restano semplicemente visibili. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .shot,
+    .words,
+    .extras li,
+    .steps li {
+      animation: compare linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    .shot {
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes compare {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
 
 @media (min-width: 760px) {
@@ -348,15 +453,19 @@ footer {
     padding-bottom: 40px;
   }
 
-  .phone {
-    max-height: 480px;
+  .duo {
     align-self: end;
   }
 
   .features article {
-    grid-template-columns: 360px 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 56px;
     align-items: center;
+  }
+
+  /* Foto una volta a sinistra e una a destra */
+  .features article:nth-child(even) .shot {
+    order: 2;
   }
 
   .home section {
